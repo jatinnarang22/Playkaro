@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/
+*.db
+*.db-wal
+*.db-shm
+videos/.upload-*
+.DS_Store
+videos/

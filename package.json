@@ -1,0 +1,28 @@
+{
+  "name": "playkaro",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "PlayKaro \u2014 private watch party with a shared playback timeline",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c yellow,cyan \"npm run dev -w @playkaro/server\" \"npm run dev -w @playkaro/client\"",
+    "build": "npm run build -w @playkaro/client && npm run build -w @playkaro/server",
+    "start": "npm run build && npm run serve",
+    "serve": "npm run start -w @playkaro/server",
+    "typecheck": "npm run typecheck -w @playkaro/server && npm run typecheck -w @playkaro/client",
+    "db:generate": "npm run db:generate -w @playkaro/server",
+    "drift-report": "npm run drift-report -w @playkaro/server --",
+    "db:studio": "npm run db:studio -w @playkaro/server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@playkaro/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Types shared by client and server (type-only: nothing here runs).",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts"
+    }
+  }
+}
